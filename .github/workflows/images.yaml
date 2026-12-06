@@ -863,6 +863,18 @@ jobs:
             fi
           done
 
+      # The smoke test pulled every platform of the image into the local
+      # daemon, and a large image left too little room for the
+      # Trivy Java DB: "no space left on device" while writing trivy-java.db.
+      # The image is already pushed and signed, so nothing local is needed
+      # any more. Volumes are kept: a docker-container buildx builder keeps
+      # its state in one.
+      - name: Free disk space before the scan
+        run: |
+          df -h / "${GITHUB_WORKSPACE}" || true
+          docker system prune --all --force || true
+          df -h / "${GITHUB_WORKSPACE}" || true
+
       # Trivy resolves a multi-arch tag to the runner's own platform, so a
       # single scan would leave linux/arm64 unscanned. Scan each child manifest
       # by digest instead, and give each one its own SARIF category so the two
