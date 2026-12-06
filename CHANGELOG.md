@@ -3,6 +3,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
 
+## v4.4.1 - 2026-12-06
+### What's Changed
+#### 🐛 Bug Fixes
+* `images.yaml`: free disk space before the Trivy scans. The smoke test leaves every platform of the image in the local daemon, and for a large image the Java DB download then failed with `no space left on device`, failing the publish job after the image was already pushed and signed. A new step runs `docker system prune --all --force` (volumes kept) and prints `df -h` before and after.
+
+
 ## v4.4.0 - 2026-11-24
 ### What's Changed
 #### 🚀 Features
