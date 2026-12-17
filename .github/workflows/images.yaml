@@ -445,6 +445,19 @@ jobs:
         directory: ${{ fromJSON(needs.prepare-images-matrix.outputs.images) }}
 
     steps:
+      # A GitHub-hosted runner starts with only a few GB free on /, and the
+      # smoke test pulls every platform of the image into the local daemon.
+      # A multi-GB image filled the disk there and the runner itself died.
+      # These toolchains are never used by this job. Self-hosted runners
+      # are left alone.
+      - name: Free disk space on a GitHub-hosted runner
+        if: runner.environment == 'github-hosted'
+        run: |
+          df -h / || true
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/local/julia* || true
+          df -h / || true
+
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
