@@ -3,6 +3,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
 
+## v4.4.2 - 2026-12-17
+### What's Changed
+#### 🐛 Bug Fixes
+* `images.yaml`: on a GitHub-hosted runner the publish job first removes preinstalled toolchains it never uses (Android SDK, .NET, GHC, CodeQL, Boost, Julia) and prints `df -h` before and after. The smoke test pulls every platform of the image into the local daemon, and a multi-GB image filled the disk before the scan step's prune could run: the runner process itself died with `No space left on device`, leaving the pushed image unsigned and unscanned. Self-hosted runners are not touched.
+
+
 ## v4.4.1 - 2026-12-06
 ### What's Changed
 #### 🐛 Bug Fixes
